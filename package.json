@@ -1,0 +1,16 @@
+{
+  "name": "solo-leveling-bot",
+  "version": "1.0.0",
+  "description": "A Solo Leveling-inspired Text-Based MMORPG Discord Bot",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.11.1",
+    "canvas": "^3.2.3",
+    "discord.js": "^14.26.4"
+  }
+}
