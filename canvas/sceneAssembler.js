@@ -1,4 +1,4 @@
-import { createCanvas, loadImage } from "canvas";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -21,13 +21,8 @@ const HEIGHT = 300;
  * expire their 3-second acknowledgment window. This callback form offloads
  * the CPU work to a worker thread so the event loop stays free.
  */
-function toBufferAsync(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBuffer((err, buf) => {
-      if (err) reject(err);
-      else resolve(buf);
-    });
-  });
+async function toBufferAsync(canvas) {
+  return await canvas.encode("png");
 }
 
 function drawFallback(ctx, label, color = "#1b2e4a") {

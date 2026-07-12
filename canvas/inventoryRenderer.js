@@ -3,7 +3,7 @@
 // Draws item icons onto the inventory background at the exact slot
 // coordinates supplied by the layout spec (1665 × 945 image).
 // -----------------------------------------------------------------------
-import { createCanvas, loadImage } from "canvas";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -16,13 +16,8 @@ const ROOT      = path.join(__dirname, "..");
 const BG_PATH   = path.join(ROOT, "attached_assets", "inventory_transparent_v2_1783606610650.png");
 
 /** Encode canvas as PNG off the main thread (libuv thread pool). */
-function toBufferAsync(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBuffer((err, buf) => {
-      if (err) reject(err);
-      else resolve(buf);
-    });
-  });
+async function toBufferAsync(canvas) {
+  return await canvas.encode("png");
 }
 
 // ── Canvas size (matches background image) ────────────────────────────

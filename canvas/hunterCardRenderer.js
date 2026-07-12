@@ -3,7 +3,7 @@
 // Generates a stylized ID card image for a newly registered hunter.
 // Theme: nature / forest — earthy greens, warm browns, golden wheat.
 // -----------------------------------------------------------------------
-import { createCanvas, loadImage } from "canvas";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { AttachmentBuilder } from "discord.js";
 import { getClass } from "../config/classes.js";
 import { CLASS_EMOJIS } from "../config/emojis.js";
@@ -12,13 +12,8 @@ const W = 600;
 const H = 360;
 
 /** Encode canvas as PNG off the main thread (libuv thread pool). */
-function toBufferAsync(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBuffer((err, buf) => {
-      if (err) reject(err);
-      else resolve(buf);
-    });
-  });
+async function toBufferAsync(canvas) {
+  return await canvas.encode("png");
 }
 
 // Rank thresholds (level-based)

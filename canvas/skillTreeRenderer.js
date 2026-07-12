@@ -4,7 +4,7 @@
 // Node states: unlocked (gold-lit), available (class color, unlockable
 // now), locked (dim gray, level/prereq not met).
 // -----------------------------------------------------------------------
-import { createCanvas } from "canvas";
+import { createCanvas } from "@napi-rs/canvas";
 import { AttachmentBuilder } from "discord.js";
 import { getClass } from "../config/classes.js";
 
@@ -15,10 +15,8 @@ const GOLD    = "#C8A45C";
 const TEXT    = "#F5EDD8";
 const DIVIDER = "#A07840";
 
-function toBufferAsync(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBuffer((err, buf) => (err ? reject(err) : resolve(buf)));
-  });
+async function toBufferAsync(canvas) {
+  return await canvas.encode("png");
 }
 
 function roundedRect(ctx, x, y, w, h, r) {

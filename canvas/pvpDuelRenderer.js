@@ -4,7 +4,7 @@
 // cards (name, class badge, HP/MP bars) facing off, a VS badge in the
 // middle, and a glowing highlight on whichever fighter's turn is active.
 // -----------------------------------------------------------------------
-import { createCanvas, loadImage } from "canvas";
+import { createCanvas, loadImage } from "@napi-rs/canvas";
 import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -18,13 +18,8 @@ const W = 600;
 const H = 300;
 
 /** Encode canvas as PNG off the main thread (libuv thread pool). */
-function toBufferAsync(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBuffer((err, buf) => {
-      if (err) reject(err);
-      else resolve(buf);
-    });
-  });
+async function toBufferAsync(canvas) {
+  return await canvas.encode("png");
 }
 
 async function safeLoad(fullPath) {

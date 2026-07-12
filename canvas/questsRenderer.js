@@ -4,7 +4,7 @@
 // as a wooden-plank "notice board" image. No quest logic lives here.
 // Theme: same wooden-brown canvas language as the Skill Tree renderer.
 // -----------------------------------------------------------------------
-import { createCanvas } from "canvas";
+import { createCanvas } from "@napi-rs/canvas";
 import { AttachmentBuilder } from "discord.js";
 
 const W = 700;
@@ -14,10 +14,8 @@ const TEXT    = "#F5EDD8";
 const DIVIDER = "#A07840";
 const BASE    = "#1A1005";
 
-function toBufferAsync(canvas) {
-  return new Promise((resolve, reject) => {
-    canvas.toBuffer((err, buf) => (err ? reject(err) : resolve(buf)));
-  });
+async function toBufferAsync(canvas) {
+  return await canvas.encode("png");
 }
 
 function roundedRect(ctx, x, y, w, h, r) {
