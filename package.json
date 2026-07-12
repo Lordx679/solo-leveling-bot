@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "A Solo Leveling-inspired Text-Based MMORPG Discord Bot",
   "type": "module",
-  "main": "src/index.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "deploy": "node src/deploy-commands.js"
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js"
   },
   "dependencies": {
     "better-sqlite3": "^12.11.1",
