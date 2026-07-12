@@ -9,9 +9,17 @@ if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
 const DB_PATH = path.join(DATA_DIR, "game.db");
 
-export const db = new Database(DB_PATH);
-db.pragma("journal_mode = WAL");
-db.pragma("foreign_keys = ON");
+let db;
+try {
+  db = new Database(DB_PATH);
+  db.pragma("journal_mode = WAL");
+  db.pragma("foreign_keys = ON");
+} catch (err) {
+  console.error("[Database] Failed to initialize database:", err.message);
+  process.exit(1);
+}
+
+export { db };
 
 // ── Schema migrations (safe: no-op if column already exists) ─────────────────
 try { db.exec(`ALTER TABLE guilds ADD COLUMN max_members INTEGER NOT NULL DEFAULT 20`); } catch { /* already exists */ }
@@ -94,16 +102,12 @@ export function initDatabase() {
       created_at    INTEGER NOT NULL
     );
 
-    -- Single-row singleton (id is always 1) holding the current rotating
-    -- NPC shop stock (mob-drop loot + occasional magic weapon), regenerated
-    -- every SHOP_ROTATION_INTERVAL_MS (see database/shopRotation.js).
     CREATE TABLE IF NOT EXISTS npc_shop_rotation (
       id            INTEGER PRIMARY KEY CHECK (id = 1),
       items         TEXT NOT NULL,
       generated_at  INTEGER NOT NULL
     );
 
-    -- Skills a player has permanently unlocked from their class's Skill Tree.
     CREATE TABLE IF NOT EXISTS player_skills (
       user_id     TEXT NOT NULL,
       skill_id    TEXT NOT NULL,
@@ -116,11 +120,6 @@ export function initDatabase() {
   console.log("[Database] Tables verified/initialized.");
 }
 
-/**
- * Lightweight additive migration: adds any columns introduced after the
- * original CREATE TABLE that may be missing from a pre-existing database
- * file (CREATE TABLE IF NOT EXISTS never retrofits existing tables).
- */
 function migrateSchema() {
   const existingColumns = new Set(
     db.prepare(`PRAGMA table_info(players)`).all().map((c) => c.name)
